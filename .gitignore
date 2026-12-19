@@ -1,0 +1,67 @@
+# Local configuration and private credentials. Keep sanitized examples visible.
+.env
+.env.*
+!.env.example
+!.env.*.example
+.envrc
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.secrets.json
+.secrets/
+
+# JavaScript, Next.js and build output
+node_modules/
+.next/
+out/
+dist/
+build/
+.turbo/
+.pnpm-store/
+*.tsbuildinfo
+next-env.d.ts
+
+# Python environments, caches and packaging
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+
+# Local test results and unsanitized browser captures
+.coverage
+.coverage.*
+coverage/
+htmlcov/
+test-results/
+playwright-report/
+blob-report/
+**/playwright/.auth/
+
+# Runtime data, local database volumes and private exports
+pgdata/
+.postgres/
+*.sqlite
+*.sqlite3
+*.dump
+*.sql.gz
+*.log
+logs/
+uploads/
+private-exports/
+raw-traces/
+
+# Workstation files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
