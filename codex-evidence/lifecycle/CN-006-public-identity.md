@@ -1,0 +1,11 @@
+# CN-006 · Public site and account access · 2026-12-27
+
+The owner authorized the public website and authentication UI on the uncommitted CN-004 and CN-005 tree on main. P01, Q01 and Q04 apply. The existing backend and its migration stayed unchanged. Only the Compose frontend was rebuilt. The health preview moved to /status and retains its three original baselines.
+
+## Observed locally
+
+- Node 26.14.0, npm 11.21.3, Next.js 16.5.3 and local Chrome on macOS. The sandbox denied a Next.js preferences write. The production build passed with approved build access and telemetry disabled. Compose reported all three services healthy.
+- Fixed a TypeScript image element narrowing error in the new browser suite. Final frontend lint, typecheck, build and all 19 Vitest tests passed. All 14 backend tests passed against a temporary PostgreSQL 17 container and Alembic reached 0002_auth.
+- The first incorrect-password assertion also matched the Next.js live region. Restricted the assertion to the form. Ran npm run test:e2e and npm run test:visual with --fully-parallel --workers=3. All 16 browser tests and 24 visual checks passed. The [journeys](../../frontend/e2e/identity.spec.ts) create synthetic accounts on the local stack. Account rows remain. Authentication tracing and failure screenshots were disabled. The tests used real registration, login, reload, pending verification and logout. The narrow-screen recovery test deliberately blocked CSRF retrieval.
+- Reviewed [desktop](../../frontend/e2e/identity.spec.ts-snapshots/home-desktop-darwin.png), [tablet](../../frontend/e2e/identity.spec.ts-snapshots/home-tablet-darwin.png), [mobile](../../frontend/e2e/identity.spec.ts-snapshots/home-mobile-darwin.png) and [account screens](../../frontend/e2e/identity.spec.ts-snapshots/). Corrected tablet artwork cropping, mobile button clearance and desktop text wrapping before accepting 21 new baselines. Masked random email values. Verified keyboard dialog dismissal and focus, validation focus, axe checks and 320 px reflow.
+- No hosted CI, public deployment, cross-browser certification or clinical validation. Doctor review, discovery, booking, records, prescriptions and AI services remain unavailable. The public site explains planned functions only.

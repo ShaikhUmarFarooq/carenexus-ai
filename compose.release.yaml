@@ -1,0 +1,17 @@
+# Private single-host stack. Put a TLS reverse proxy on the host before any public use.
+services:
+  db:
+    ports: !reset []
+  backend:
+    ports: !reset []
+    environment:
+      PRODUCTION: "true"
+      COOKIE_SECURE: "true"
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:?Supply the canonical HTTPS origin}
+      WORKER_TOKEN: ${WORKER_TOKEN:?Supply an independent random worker token}
+  frontend:
+    environment:
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:?Supply the canonical HTTPS origin}
+  reminders:
+    environment:
+      WORKER_TOKEN: ${WORKER_TOKEN:?Supply an independent random worker token}

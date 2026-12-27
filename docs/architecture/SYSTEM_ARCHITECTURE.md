@@ -1,6 +1,23 @@
 # CareNexus AI system architecture
 
-This document describes the target system. The foundation contains documentation only. The [decision register](ARCHITECTURE_DECISIONS.md) separates approved constraints from proposals and open choices. The [PRD](../product/PRD.md) defines the user journeys and the [security requirements](../security/SECURITY_REQUIREMENTS.md) govern every path.
+This document describes the target system. The [decision register](ARCHITECTURE_DECISIONS.md) separates approved constraints from proposals and open choices. The [PRD](../product/PRD.md) defines the user journeys and the [security requirements](../security/SECURITY_REQUIREMENTS.md) govern every path.
+
+## Competition build
+
+The local stack runs Next.js, FastAPI, PostgreSQL 17 and a separate reminder worker. LangGraph uses deterministic routing by default. Synthetic data is required throughout. The sections below track implementation by increment. The [release runbook](../RELEASE.md) lists the remaining public hosting prerequisites.
+
+## Implemented in CN-004
+
+The development preview covers only this path.
+
+```text
+Browser → Next.js same-origin health route → FastAPI /api/v1/health/live
+                                          → FastAPI /api/v1/health/ready → PostgreSQL SELECT 1
+```
+
+TanStack Query issues independent, uncached checks. The [Next.js route](../../frontend/src/app/api/v1/health/%5Bcheck%5D/route.ts) allows only the two check names, forwards no browser credentials and validates the status and payload before returning a minimal result. The [FastAPI routes](../../backend/app/api/health.py) use a bounded SQLAlchemy probe for readiness. A confirmed 503 marks the database unavailable. A missing or malformed readiness response leaves its state unknown. Neither check establishes clinical or product readiness.
+
+Compose applies the [initial migration](../../backend/migrations/versions/0001_application_schema.py) before starting the API. The schema contains no business tables. There is no worker, authentication or AI integration in this increment. See [local setup](../../README.md) and [actual checks](../../codex-evidence/lifecycle/CN-004-application-foundation.md).
 
 ## Approved architecture
 
@@ -89,3 +106,35 @@ All three agents (A01–A03) are required. AI must never independently diagnose,
 ## Future scope
 
 The Treatment Adherence Agent, Medical Memory Agent and Safety and Governance Agent are optional. Authorization, consent, safety checks and auditing remain mandatory even if none of these agents ships. See the [roadmap](../DEVELOPMENT_ROADMAP.md) for sequencing.
+
+## CN-005 and CN-006 identity path
+
+The [browser client](../../frontend/src/features/auth/session.ts) uses a [same-origin route](../../frontend/src/app/api/v1/auth/%5B...route%5D/route.ts) to reach [FastAPI authentication](../../backend/app/api/auth.py). The browser handles HttpOnly cookies. TanStack Query holds the limited account response in memory and checks on mount, focus and at one-minute intervals while active. The backend verifies session and account state on each protected request. The independent health preview lives at `/status`.
+
+## CN-007 role portals
+
+The [portal UI](../../frontend/src/features/portal/portal.tsx) obtains each role view from the [FastAPI module](../../backend/app/api/portal.py) through an allowlisted same-origin relay. Protected writes lock the session and account. Administrator actions also lock a non-administrator target and compare its revision. PostgreSQL enforces slot uniqueness, alignment and review consistency. A decision, its effects and the audit insert commit together.
+
+[Migration 0003](../../backend/migrations/versions/0003_portals.py) preserves existing accounts and refuses unreconciled legacy verification flags. Downgrade requires empty portal data. Back up and reconcile data before recovery on a populated database.
+
+## CN-008 discovery and scheduling
+
+[FastAPI scheduling](../../backend/app/api/visits.py) projects published practices, available slots and aggregate ratings. Browser search and filters run locally over that projection. The session supplies the patient. Booking locks the patient, then the eligible doctor and the selected slot. Moves also lock the original appointment and check its prior slot. PostgreSQL enforces confirmed occupancy for each slot, doctor and patient time. The appointment stores the agreed fee, doctor name, clinic and address. A failed move rolls back. A status change locks the participant-scoped appointment and verifies its expected slot and permitted action.
+
+[Migration 0004](../../backend/migrations/versions/0004_visits.py) adds public identifiers, address and publication flags, appointments and immutable reviews. A database trigger checks live slot eligibility and booking terms. Clinical records stay separate. Downgrade refuses populated visit or publication data. Preserve a backup before any recovery.
+
+## CN-009 records
+
+[Migration 0005](../../backend/migrations/versions/0005_records.py) joins immutable snapshots to appointments and one release per approved snapshot. PostgreSQL protects snapshots, releases, schedules, revocations and clinical audit events from update, deletion and truncation. Downgrade refuses populated tables. A schedule references an exact version and medicine position. Any future consumer must check current validity before using these historical rows.
+
+[Records API](../../backend/app/api/records.py) owns release and disclosure. Under /api/v1/portal, GET records lists assigned or owned snapshots. POST draft, issue and revoke change lifecycle state. POST share and shared manage and read delegated history. POST document authorizes screen or PDF retrieval. POST verify is a separate public status lookup. All rendering and QR creation run locally.
+
+## CN-010 runtime
+
+The [graph](../../backend/app/agents.py) uses an in-memory runtime context per request and a route label as state. [Tool bindings](../../backend/app/api/assistant.py) recheck the patient session on invocation. The optional [adapter](../../backend/app/provider.py) maps fixed cues to a validated intent. There is no model tool-calling endpoint. Directory, released medicine instructions and patient checklist services remain authoritative. The graph has no write edge.
+
+[Migration 0006](../../backend/migrations/versions/0006_adherence.py) backfills schedules and creates future jobs transactionally on schedule insertion. Each occurrence is unique by version, medicine position and IST instant. Doses and notifications have separate status fields. Downgrade refuses to discard preferences, notices, cancellations or reports. The [worker](../../backend/app/worker.py) sends a restricted tick every 15 seconds. [Batch processing](../../backend/app/api/adherence.py) locks up to 64 due rows with related authorization state, skips busy rows, rechecks before delivery and atomically records the inbox item, terminal outcome and audit event. A lost HTTP response can be retried safely.
+
+## CN-011 release controls
+
+[Migration 0007](../../backend/migrations/versions/0007_limits.py) adds shared, expiring authentication counters. The API reserves capacity before password hashing. Session expiry is enforced on access and the restricted worker tick performs bounded cleanup. The web relay and API check browser writes against the configured origin. The [release overlay](../../compose.release.yaml) removes published database and API ports and enables production checks. A trusted HTTPS ingress must still terminate public traffic.

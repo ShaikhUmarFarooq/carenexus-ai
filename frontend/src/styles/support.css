@@ -1,0 +1,355 @@
+.support .frame {
+  max-width: 1150px;
+}
+.assistantLayout,
+.doseLayout {
+  display: grid;
+  grid-template-columns: minmax(275px, 30%) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+.toolRail,
+.progressPanel {
+  background: #103f38;
+  color: #fff;
+  border-radius: 26px;
+  padding: clamp(20px, 2.3vw, 34px);
+}
+.support .toolRail h1 {
+  font-size: 2rem;
+  color: white;
+}
+.support main .toolRail p,
+.support .privacyNote {
+  color: #c2e4da;
+  font-size: 0.92rem;
+}
+.privacyNote {
+  margin: 28px 0 14px;
+}
+.privacyNote svg {
+  display: inline;
+  margin-right: 5px;
+}
+.toolRail button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.9rem;
+  padding-block: 12px;
+}
+.toolRail button:disabled {
+  color: #c2e4da;
+}
+.toolRail :focus-visible,
+.progressPanel :focus-visible {
+  outline-color: white;
+}
+.orbital {
+  position: relative;
+  display: grid;
+  place-items: center;
+  max-width: 290px;
+  margin: 0 auto 20px;
+}
+.orbital svg:first-child {
+  width: 100%;
+  fill: none;
+  stroke: #79d8bc;
+  stroke-width: 0.9;
+}
+.orbital svg:last-child {
+  position: absolute;
+  color: #cdffec;
+  width: 32px;
+  height: 32px;
+}
+.support .desk {
+  padding: clamp(20px, 3vw, 42px);
+}
+.desk > h2 {
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  letter-spacing: -0.048em;
+}
+.suggestions {
+  display: grid;
+  gap: 10px;
+  margin: 24px 0;
+}
+.suggestions button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  padding: 16px;
+  gap: 14px;
+  color: var(--stone);
+  font-size: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.suggestions button:hover,
+a.recommend:hover {
+  background: #effaf6;
+  border-color: #8fbaab;
+}
+.suggestions svg {
+  color: var(--color-primary);
+  flex: none;
+}
+.suggestions svg:last-child {
+  margin-left: auto;
+}
+.suggestions strong {
+  display: block;
+  color: var(--ink);
+  font-size: 1rem;
+}
+.suggestions.short {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.short button {
+  padding: 10px;
+  gap: 7px;
+}
+.short strong {
+  font-size: 0.85rem;
+}
+.composer {
+  border-radius: 18px;
+  border: 1px solid #85a69b;
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  align-items: flex-end;
+  margin-bottom: 14px;
+  background: #f7fbfa;
+}
+.composer textarea {
+  min-width: 0;
+  flex: 1;
+  resize: vertical;
+  padding: 5px;
+}
+.composer textarea::placeholder {
+  color: #526863;
+}
+.composer button {
+  border-radius: 50%;
+  width: 44px;
+  padding: 0;
+}
+.desk > small,
+.steps,
+.doseLine small {
+  color: var(--stone);
+  line-height: 1.65;
+}
+.exchange {
+  margin: 0 0 28px;
+  scroll-margin: 24px;
+}
+.question {
+  background: var(--ink);
+  color: white;
+  padding: 14px 20px;
+  border-radius: 18px 18px 2px 18px;
+  max-width: 90%;
+  width: fit-content;
+  margin: 0 0 22px auto;
+  white-space: pre-wrap;
+}
+.agentMode,
+.recommend small {
+  background: var(--color-mist);
+  padding: 5px 9px;
+  border-radius: 8px;
+  font-size: 0.81rem;
+}
+.steps {
+  font-size: 0.79rem;
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.support main .urgent {
+  font-weight: 650;
+  color: #992b22;
+}
+.recommend {
+  display: block;
+  padding: 20px;
+  border: 1px solid #a5c3b9;
+  border-radius: 18px;
+  margin-bottom: 16px;
+}
+.recommend strong,
+.sourceLink,
+.noDoses a {
+  color: var(--color-primary);
+  display: block;
+  font-weight: 650;
+  font-size: 0.92rem;
+  margin-top: 12px;
+}
+.support .recommend p {
+  margin: 8px 0 12px;
+}
+.progressPanel {
+  font-size: 0.91rem;
+  color: #c6e9dc;
+  margin-bottom: 18px;
+}
+.progressPanel h2 {
+  font-size: 3.4rem;
+  color: white;
+  margin-top: 12px;
+}
+.progressPanel h2 span {
+  font-size: 1.15rem;
+  letter-spacing: 0;
+}
+.progressPanel progress {
+  width: 100%;
+  accent-color: #70dfbf;
+  height: 14px;
+  margin: 12px 0;
+}
+.progressPanel progress::-webkit-progress-bar {
+  background: #38635a;
+  border-radius: 10px;
+}
+.progressPanel progress::-webkit-progress-value {
+  background: #75dfbf;
+  border-radius: 10px;
+}
+.preferences h2 {
+  font-size: 1.08rem;
+}
+.preferences button {
+  width: 100%;
+  margin-top: 6px;
+}
+.doseBody .view-switch {
+  margin: 0 0 12px;
+}
+.doseBody .view-switch button {
+  padding-inline: 12px;
+}
+.doseLine {
+  display: grid;
+  grid-template-columns: 125px minmax(0, 1fr);
+  gap: 14px;
+  padding-block: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.doseLine:last-child {
+  border: none;
+}
+.doseLine strong,
+.doseTime {
+  color: var(--color-primary);
+}
+.doseTime {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 650;
+  align-self: start;
+}
+.doseLine h3 {
+  margin-top: 4px;
+}
+.support .doseLine p {
+  margin: 6px 0 14px;
+}
+.noDoses {
+  padding: 45px 0;
+  text-align: center;
+}
+.noDoses svg {
+  color: var(--color-primary);
+  margin: 0 auto 12px;
+}
+.doseDialog {
+  margin: auto;
+  width: min(90%, 400px);
+  color: var(--ink);
+}
+.doseDialog::backdrop {
+  background: #123c3670;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .exchange {
+    animation: appear 0.18s ease-out;
+  }
+  @keyframes appear {
+    from {
+      opacity: 0.4;
+      transform: translateY(4px);
+    }
+  }
+}
+@media (max-width: 900px) {
+  .assistantLayout,
+  .doseLayout {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .orbital {
+    float: right;
+    width: 27%;
+    margin: 0 0 6px 10px;
+  }
+  .toolRail label {
+    clear: both;
+  }
+  .doseLayout aside {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .progressPanel {
+    margin: 0;
+  }
+  .privacyNote {
+    margin: 12px 0 0;
+  }
+}
+@media (max-width: 600px) {
+  .doseLayout aside,
+  .doseLine {
+    grid-template-columns: 1fr;
+  }
+  .doseLine {
+    gap: 8px;
+  }
+  .support .toolRail h1 {
+    font-size: 1.62rem;
+  }
+  .orbital svg:last-child {
+    width: 16px;
+    height: 16px;
+  }
+  .suggestions button {
+    padding: 12px;
+    gap: 10px;
+  }
+  .support .doseBody .view-switch button {
+    padding-inline: 8px;
+    font-size: 0.82rem;
+  }
+  .recommend {
+    padding: 14px;
+  }
+}
+@media (max-width: 600px) {
+  .doseBody .view-switch .row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .doseBody .view-switch button { background-color: #f3f8f6; }
+  .support .doseBody .view-switch button[aria-pressed=true] { background-color: var(--ink); }
+}

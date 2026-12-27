@@ -10,9 +10,18 @@ This directory records how the project was built for the GeeksforGeeks × OpenAI
 | [02 · Plan](lifecycle/02-plan.md) | Foundation work, review findings, documentation checks and the proposed next increment |
 | [CN-002 · Read-only foundation audit](lifecycle/CN-002-foundation-audit.md) | Original verdicts, the file-count reconciliation and the limits of the audit |
 | [CN-003 · Foundation corrections](lifecycle/CN-003-foundation-corrections.md) | Owner-directed corrections, documentation checks and outstanding runtime verification |
+| [CN-004 · Local application foundation](lifecycle/CN-004-application-foundation.md) | Environment, implementation, test counts, real service outages, recovery and [reviewed screenshots](screenshots/CN-004/) |
+| [CN-005 · Authentication backend](lifecycle/CN-005-auth.md) | Local migration, API checks and remaining limitations |
+| [CN-006 · Public website and authentication](lifecycle/CN-006-public-identity.md) | Real browser journeys and responsive screenshots |
+| [CN-007 · Portals](lifecycle/CN-007-portals.md) | Internal verification, authorization, private availability and browser evidence |
+| [CN-008 · Discovery and visits](lifecycle/CN-008-visits.md) | PostgreSQL race, booking and review journeys, visual checks and corrections |
+| [CN-009 · Records and prescriptions](lifecycle/CN-009-records.md) | Clinical versioning, protected PDF, QR status, consent checks and [responsive evidence](screenshots/CN-009/) |
+| [CN-010 · Patient assistance and adherence](lifecycle/CN-010-assistance.md) | LangGraph routes, sanitized traces, worker races, controlled evaluations and [responsive evidence](screenshots/CN-010/) |
+| [CN-011 · Release review](lifecycle/CN-011-release.md) | Security fixes, local TLS, browser comparisons, judge demonstration and hosting limits |
+| [CN-012 · Repository release](lifecycle/CN-012-repository.md) | Local submission review, clean export and publication boundary |
 | [Model usage log](MODEL_USAGE_LOG.md) | What Codex did, the available model information and limits on attribution |
 
-The [roadmap](../docs/DEVELOPMENT_ROADMAP.md) is a plan. The [PRD](../docs/product/PRD.md) contains acceptance criteria. Neither establishes that a feature exists or that a test passed. The current evidence covers documentation only.
+The [roadmap](../docs/DEVELOPMENT_ROADMAP.md) is a plan. The [PRD](../docs/product/PRD.md) contains acceptance criteria. Neither establishes that a feature exists or that a test passed. CN-004 records local execution only. Hosted CI and deployment have no recorded runs.
 
 ## Recording subsequent work
 

@@ -1,6 +1,6 @@
 # CareNexus AI design system
 
-**Approved** identifies the product direction and visual constraints. **Proposed** guidance translates them into design and review criteria. This document describes intended behavior. No screens or components have been built.
+**Approved** identifies the product direction and visual constraints. **Proposed** guidance translates them into design and review criteria. CN-004 implements the [shared tokens](../../frontend/src/styles/globals.css), reusable primitives and a [development preview](../../frontend/src/app/status/page.tsx). The clinical interfaces described here remain future work.
 
 ## Approved direction
 
@@ -83,3 +83,27 @@ Require **visual regression tests for critical user journeys** across those thre
 - Cover component states in Vitest and critical flows in Playwright. Check the [product requirements](../product/PRD.md) with synthetic fixtures, including a slot conflict and a failed assistant request. Manually inspect legibility, hierarchy and accessibility before recording results.
 
 **Open** decisions include font delivery, the initial Hindi translation scope and the formal accessibility conformance target. **Future** extensions such as additional themes require a fresh contrast and usability review.
+
+## CN-006 public site
+
+The [landing page](../../frontend/src/app/page.tsx) and [account screens](../../frontend/src/features/auth/identity.tsx) share the existing mark, type and color tokens. The glass cross and records artwork are decorative. Smaller screens move the landscape below the main actions and omit it on forms. See the [reviewed baselines](../../frontend/e2e/identity.spec.ts-snapshots/).
+
+## CN-007 role layouts
+
+The patient overview pairs the lake illustration with profile editing and expandable care sections. The doctor workspace emphasizes profile completeness, internal review and availability. The administrator workspace pairs a filtered queue with the current submission, reason selection and confirmation. See [reviewed screenshots](../../frontend/e2e/portals.spec.ts-snapshots/) for the three widths.
+
+## CN-008 discovery and visits
+
+Use specialty icons, an original contour illustration, clear IST labels and explicit selection, review and confirmation steps. Show fee and location before booking. Confirm consequential appointment actions. Label synthetic practices and internal approval. Preserve the no-human imagery rule. See the [responsive captures](../../codex-evidence/screenshots/CN-008/).
+
+## CN-009 consultation and records
+
+Use a private forest header, appointment timeline, compact responsive filters and a printable sheet with patient, synthetic provider and date grouped together. Keep status textual in every version. Separate draft review from the editor. Collapse the action rail below the full sheet on narrow screens. Keep the verification page identity-free. Mask QR codes and dynamic references in all evidence.
+
+## CN-010 assistance and follow-up
+
+Use an abstract orbital mark, visible execution mode, short activity trail and a source selector. Keep prompts ephemeral. Display status, scope and a clear confirmation before adherence or consent changes. Separate the notification inbox from patient reports. Keep progress based on actual taken reports against all active doses today. Use compact paired navigation on mobile.
+
+## CN-011 navigation checks
+
+Balance narrow role navigation in two columns and let an unmatched final action span the row. Explain locked clinical actions while a practice awaits approval. Check client-side navigation from the patient portal to the assistant as well as direct page loads. Keep administrator grid styles scoped to the review desk.

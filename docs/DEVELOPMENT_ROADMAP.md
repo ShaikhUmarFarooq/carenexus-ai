@@ -1,10 +1,10 @@
 # Development roadmap
 
-**Current milestone — foundation review.** The brief authorizes inspection, repository guidance, documentation and evidence planning only. Stop for owner review before scaffolding. No application work, dependency installation, server startup, remote configuration, commits or pushes are part of this milestone.
+**CN-004 history.** The owner approved the documentation foundation and authorized Milestone 1. See [CN-004](../codex-evidence/lifecycle/CN-004-application-foundation.md) for actual results. The owner subsequently authorized [CN-005 backend authentication](../codex-evidence/lifecycle/CN-005-auth.md) only. The owner then authorized the [CN-006 website and authentication interfaces](../codex-evidence/lifecycle/CN-006-public-identity.md). The owner subsequently authorized [CN-007](../codex-evidence/lifecycle/CN-007-portals.md) for role portals, internal doctor review and private availability. The owner authorized [CN-008](../codex-evidence/lifecycle/CN-008-visits.md) for discovery, appointments and reviews. The owner authorized [CN-009](../codex-evidence/lifecycle/CN-009-records.md) for consultation records, prescriptions, scoped sharing and structured daily schedules. Reminder delivery and patient assistance followed in CN-010.
 
 ## Proposed sequence
 
-Each row describes an outcome for review. Split large rows into smaller sessions. Authorize and verify one increment at a time. The [PRD](product/PRD.md) supplies the requirement IDs. The [MVP proposal](product/MVP_SCOPE.md) describes the end-to-end scenario. All checks below are planned.
+Each row describes an outcome for review. Split large rows into smaller sessions. Authorize and verify one increment at a time. The [PRD](product/PRD.md) supplies the requirement IDs. The [MVP proposal](product/MVP_SCOPE.md) describes the end-to-end scenario. Check the evidence records for observed results.
 
 | Milestone | Deliverable | Evidence needed to exit |
 | --- | --- | --- |
@@ -17,11 +17,11 @@ Each row describes an outcome for review. Split large rows into smaller sessions
 | 7. Restricted assistance · A01–A03 | Add Care Navigation, Doctor Copilot and Medication Assistant individually over the existing operations. Evaluate each before connecting the next. | Demonstrate grounded output, independent tool denial, human review and sanitized audit events. Repeat the critical journey with the provider unavailable. |
 | 8. Competition rehearsal · Q01–Q05 | Review the complete synthetic demonstration, accessibility, privacy, recovery and delivery process. Deploy only to an approved target with authorization. | Retain genuine test, review, automation and deployment evidence where performed. List skips, unresolved failures and limitations. Make no clinical validation claim. |
 
-## Next review — local baseline
+## CN-004 review — local baseline
 
-**Open before implementation.** Select supported Node.js and Python versions, JavaScript and Python package managers, lockfile policy, repository layout, PostgreSQL version and a local Docker Compose path. Check local and CI compatibility. Environment observations in the [understanding record](../codex-evidence/lifecycle/01-understand.md) are inventory only.
+Review the [selected toolchain](architecture/ARCHITECTURE_DECISIONS.md), [reproduction steps](../README.md) and CN-004 results. Review CN-005 separately before expanding access.
 
-**Proposed first increment after approval**
+**Milestone 1 review checklist**
 
 1. Record the selected toolchain and local prerequisites. Keep dependencies minimal and provide only example configuration without secrets.
 2. Establish a Next.js App Router and TypeScript entry point with the approved tokens, and a FastAPI health check. Verify database readiness separately so a healthy process cannot mask a disconnected database. Use PostgreSQL and exercise the Alembic migration path on a disposable local database.
@@ -33,3 +33,15 @@ Each row describes an outcome for review. Split large rows into smaller sessions
 Apply Q01–Q05 as each feature arrives. Review [security](security/SECURITY_REQUIREMENTS.md), [design](design/DESIGN_SYSTEM.md) and the [architecture decisions](architecture/ARCHITECTURE_DECISIONS.md) before implementation. Test positive and negative paths, trace outcomes to requirements and preserve [sanitized evidence](../codex-evidence/README.md). Resolve each workflow's open policy choices before enabling it.
 
 **Future** work includes the optional Treatment Adherence, Medical Memory and Safety and Governance agents. Deterministic safety, access control, medication tracking and auditability apply from the relevant first increment. Real-world clinical use requires separate approval and assessment.
+
+## CN-010 · Local assistance and adherence
+
+The owner authorized three patient-facing routes for discovery, prescription explanation and reminder support, plus durable in-app delivery. See [local checks](../codex-evidence/lifecycle/CN-010-assistance.md). The separately scoped Doctor Copilot A02 remains deferred. No publication authorized.
+
+## CN-011 · Competition rehearsal
+
+Feature freeze. Review the [verification record](../codex-evidence/lifecycle/CN-011-release.md) and [deployment prerequisites](RELEASE.md) before any decision to publish. No publication authorized.
+
+## CN-012 · Competition repository
+
+Package the completed implementation and lifecycle evidence in one local commit. See the [repository review](../codex-evidence/lifecycle/CN-012-repository.md). GitHub publication and hosted deployment require separate authorization.

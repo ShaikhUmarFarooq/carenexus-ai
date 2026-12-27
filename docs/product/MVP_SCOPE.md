@@ -1,6 +1,6 @@
 # Competition MVP scope
 
-**Approved** product direction covers all four interfaces, the core care journey and three mandatory agents. **Proposed** below is a narrow demonstration of those requirements. The precise release boundary remains **Open** for review. The current foundation milestone covers documentation only.
+**Approved** product direction covers all four interfaces, the core care journey and three mandatory agents. **Proposed** below is a narrow demonstration of those requirements. The precise release boundary remains **Open** for review. [Milestone 1](../../codex-evidence/lifecycle/CN-004-application-foundation.md) covers only the local technical preview.
 
 ## Proposed demonstration
 

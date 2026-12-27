@@ -1,6 +1,6 @@
 # Security, privacy and medical safety
 
-The controls below apply to the [product requirements](../product/PRD.md) across all four interfaces. They describe the intended system. No security controls have been implemented or tested in this documentation milestone.
+The controls below apply to the [product requirements](../product/PRD.md) across all four interfaces. CN-004 implements public local health checks only. It limits proxy destinations, hides exception details, logs a small set of request fields and binds published ports to loopback. See the [HTTP tests](../../backend/tests/test_health.py). Authentication, protected records, clinical workflows, workers and AI tools remain outside this increment.
 
 ## Approved boundaries
 
@@ -59,3 +59,35 @@ Use an allowlist for diagnostic fields and AI trace metadata such as operation, 
 Resolve administrator provisioning, verification privileges, consent rules, session lifetime and recovery before opening protected workflows. Set prescription correction and verification semantics before enabling QR checks. Decide reminder channels, model data handling, hosting, retention, backups, access review and incident response before deploying a demonstration. See the [decision register](../architecture/ARCHITECTURE_DECISIONS.md) for review points.
 
 **Future** real-patient use requires a separate clinical, privacy, legal and operational assessment for the intended setting. A competition demonstration cannot establish readiness for that use.
+
+## CN-005 local coverage
+
+[Authentication tests](../../backend/tests/test_auth.py) exercise session, role and CSRF controls. Anonymous writes require a random cookie and matching custom header. Signed-in writes require a header derived from the session secret. Keep the API same-origin and do not allow untrusted credentialed origins. Cookies use HttpOnly and SameSite Strict, with Secure and the host prefix enabled by default. The loopback HTTP preview is an explicit exception. Review rate limits, duplicate-address disclosure, recovery, expired session cleanup and audit retention before external exposure.
+
+## CN-007 enforcement
+
+The server derives the actor and self-service target from the active session. Only administrators can change review state or manage non-administrator access. Account management exposes a name, role, restricted reference, revision and access state. Doctor review includes submitted practice details. Clinical records remain unavailable. Session privacy revokes all other sessions.
+
+Audit events record restricted references, server time, action, revision and a bounded reason code. The API offers no edit or delete operation. A database trigger rejects changes to the trail. The administrator view shows the 100 most recent administrative actions. A privileged database operator is outside that protection. Deployment still requires a restricted database identity, retention policy and independent access review.
+
+## CN-008 scheduling access
+
+The directory excludes account identifiers, registration numbers, emails, patient details, private slots and review text. Listing IDs are public references. Knowing a reference, slot or appointment ID does not confer authority. Protected writes still require the active session, role, CSRF check and scoped database operation. The doctor schedule shows the linked patient name for non-cancelled visits only. Administrators have no participant schedule access. External directions open only on request and use public clinic details. Internal approval is a demonstration decision with no license assurance.
+
+## CN-009 local access rules
+
+Only active participants can access their own completed visit. The assigned doctor also needs current internal approval. Drafts are doctor-only. The patient can share one valid released version, including its notes, with another approved treating doctor for an open appointment. Scope binds the patient, exact release, appointment and selected slot. Require a fresh grant after rescheduling. Access ends on withdrawal, slot end, loss of eligibility, appointment closure or invalidation of that version. No delegated export or editing. A grant never expands the administrator role. Previously viewed or downloaded copies cannot be recalled.
+
+Generate an independent 32-byte random verification reference. Keep it in a URL fragment and POST it in the body without cookies. Return only valid, superseded, revoked or unknown. A local process caps well-formed lookups at 120 a minute. Production requires distributed abuse controls and a trusted HTTPS origin. Never include clinical content or QR material in diagnostic or audit events.
+
+## CN-010 boundaries
+
+Use a separate random worker credential in the local environment. Reject cookies on the internal operation. The Next.js relay exposes no tick route. Lock patient, clinician and visit state and check eligibility and consent on every attempt and immediately before insertion. Suppress stale, invalid, cancelled, reported, pre-consent or pre-issuance doses. Deny inactive accounts and unapproved doctors. Keep in-app text generic. Use only synthetic demonstrations.
+
+The assistant accepts at most 480 characters and 15 completed requests per patient per minute, serialized by the existing authenticated write lock. Doctor discovery, released-version retrieval and schedule reads each reauthorize. No caller-supplied owner IDs. Do not allow a provider to construct queries, actions, clinical facts or authorization decisions. Trace only route, tool, mode, outcome, time and restricted opaque references.
+
+## CN-011 release controls
+
+Enforce 12-hour expiry on access regardless of cleanup. A restricted tick can remove up to 250 expired sessions and 250 expired attempt windows, skipping locked rows. Count accepted authentication attempts, including failures, before Argon2id. Permit ten per canonical email digest per operation in five minutes and 120 across login and registration per minute. These fixed windows can be exhausted deliberately. Require additional ingress abuse controls before public use.
+
+Reject conflicting Origin and Fetch Metadata on writes. Preserve independent CSRF checks even when metadata is absent. Production requires a bare HTTPS origin, secure cookies and a dedicated worker token. Disable public API documentation and development seeding. See the [release gate](../RELEASE.md).

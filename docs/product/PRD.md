@@ -2,6 +2,12 @@
 
 This document translates the [approved vision](PRODUCT_VISION.md) into requirements for CareNexus AI. The requirements describe intended behavior. The **Proposed** acceptance checks are examples for future verification with synthetic data. They do not indicate implementation or passing tests.
 
+## Milestone 1 acceptance boundary
+
+The owner authorized a local development preview. It must show real API liveness and PostgreSQL readiness separately. While checking, show progress. When the API confirms a failed database probe, show the database as unavailable. If the readiness response cannot be verified, show its state as unknown. Allow a manual refresh after recovery.
+
+Apply Q04 and Q05 to the preview. Review the rendered screen at 1440, 768 and 390 pixels wide. Verify the build, startup, disposable PostgreSQL migration, failure handling and automated checks, then record the [observed results](../../codex-evidence/lifecycle/CN-004-application-foundation.md). The public site, role-specific workflows, agents and workers remain outside this increment.
+
 ## Approved product capabilities
 
 | ID | Approved requirement | Proposed acceptance check |
@@ -51,3 +57,31 @@ The [security requirements](../security/SECURITY_REQUIREMENTS.md) specify safegu
 | Which reminder channels, time zones, languages and adherence responses are supported initially? | Determines delivery preferences, accessibility and what the patient can record. |
 
 The [MVP proposal](MVP_SCOPE.md) narrows the demonstration. It does not settle these policies.
+
+## CN-005 acceptance scope · P01 and Q01
+
+Register either public role, reject extra privilege fields, sign in, inspect only the current identity and sign out. Reject forged writes, expired or revoked cookies and unauthorized roles. Only a trusted terminal may provision a new administrator. Registration grants no verification or clinical access. Portal entry and P02 review remain pending.
+
+## CN-006 acceptance scope · P01, Q01 and Q04
+
+Visitors can learn which services are planned, choose a registration role and use a real account. Check failed login, restoration after reload, logout and pending doctor verification at desktop, tablet and mobile sizes. A service explanation cannot create a booking or grant access to records. No dashboard or verification decision is included.
+
+## CN-007 acceptance scope · P01, P02, Q01, Q03 and Q04
+
+Open only the matching role workspace. Persist patient name and city, professional profile and private availability. Require an administrator decision with a reason for the current submission. Reject stale revisions, self-verification, unrelated access and slot writes without approval. Review all three dashboards at desktop, tablet and mobile widths. Internal approval has no licensing significance. Leave P03–P09 and agent operations unavailable.
+
+## CN-008 · P03, P04, Q01, Q04 and Q05
+
+Use only synthetic listings. Provide clinic address, specialty, qualifications, internal approval context, published availability, fees and aggregate ratings. Personal registration evidence stays private. Preserve price and reference across an atomic same-doctor reschedule. Verify cancellation, completion, no-show, unauthorized access and one final patient review per completed visit. Completion grants no access to other patient data. Payments and prescription operations are excluded.
+
+## CN-009 · P05–P08 and P09 schedule foundation
+
+An approved active doctor may document a completed assigned visit and explicitly release an exact saved revision. Notes-only releases and multiple medicines are supported. The patient sees every released version with follow-up, status and instructions. Test immutable corrections, reasoned revocation, separate PDF authorization, minimal verification and historical consent withdrawal during a live session. Accept explicit daily IST schedules only. The demonstration has no legal signing, clinical validation, reminder delivery or AI.
+
+## CN-010 · P09, patient assistance, Q01–Q04
+
+A patient may ask for matching open slots, reference an active personal prescription or review a checklist. The requested three routes cover discovery within A01, explanation within A03 and reminder assistance for P09. A02 remains outstanding. Test all three without a provider. Require visible distinction between model routing, deterministic demonstration and failure fallback. Preserve manual confirmation. In-app reminders are opt-in, independent of session lifetime, and separate from adherence reports.
+
+## CN-011 competition acceptance
+
+Demonstrate the existing cross-role journey with fresh synthetic accounts, deterministic assistance and isolated cleanup. Verify responsive screens, authentication throttling, restricted worker operation and secure-cookie behavior through local TLS. Public hosting and clinical use are outside this acceptance check. See [judge walkthrough](../JUDGE_WALKTHROUGH.md).

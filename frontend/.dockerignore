@@ -1,0 +1,16 @@
+.env*
+.npmrc
+.git
+.DS_Store
+node_modules
+.next
+out
+coverage
+playwright-report
+test-results
+blob-report
+playwright/.auth
+*.tsbuildinfo
+*.log
+*.key
+*.pem

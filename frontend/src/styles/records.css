@@ -1,0 +1,374 @@
+.clinical .frame {
+  max-width: 1140px;
+}
+.rxBanner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: #103f38;
+  border-radius: 28px;
+  padding: clamp(24px, 4vw, 52px);
+  color: white;
+}
+.rxBanner h1,
+.rxBanner .kicker {
+  color: white;
+}
+.rxBanner .kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #9fe5cd;
+}
+.clinical main .rxBanner p {
+  color: #d2e9e2;
+  margin-bottom: 0;
+}
+.rxCount {
+  border-left: 1px solid #59847e;
+  padding-left: 28px;
+  color: #ceefe4;
+  font-size: 0.88rem;
+}
+.rxCount strong {
+  font: 700 2.6rem var(--font-display);
+  margin-left: 16px;
+  color: white;
+}
+.rxCount svg {
+  display: inline;
+}
+.rxCount::first-line {
+  line-height: 1.2;
+}
+.rxLayout {
+  display: grid;
+  grid-template-columns: minmax(242px, 26%) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.rxLayout.detail {
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 31%);
+}
+.clinical .detail h1 {
+  font-size: 1.5rem;
+  letter-spacing: -0.035em;
+  margin-bottom: 22px;
+}
+.detail aside h2 {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+  margin-top: 24px;
+  font-size: 1.13rem;
+}
+.detail aside button,
+.detail aside select,
+.detail aside .toggle {
+  margin-block: 8px;
+  max-width: 100%;
+  white-space: normal;
+}
+.clinical .rxLayout aside p,
+.clinical .rxForm p {
+  font-size: 0.91rem;
+}
+.clinical .rxLayout aside p:last-child {
+  margin-bottom: 0;
+}
+.rxLayout aside > svg,
+.rxForm svg,
+.rxVerify section > svg {
+  color: var(--color-primary);
+}
+.rxForm button svg {
+  color: inherit;
+}
+.rxLine {
+  padding: 22px 0 22px 28px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  position: relative;
+}
+.rxLine::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 31px;
+  height: 10px;
+  width: 10px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: 0 0 0 5px var(--color-mist);
+}
+.rxLine small {
+  font-size: 0.84rem;
+  color: var(--stone);
+}
+.rxLine h3 {
+  margin: 6px 0 10px;
+}
+.rxTimeline > h2 {
+  margin-bottom: 18px;
+}
+.clinical .rxLine p {
+  margin: 8px 0 0;
+}
+.rxLine:last-of-type {
+  padding-bottom: 0;
+}
+.rxTimeline .rxLine ~ .rxEmpty,
+.rxTimeline .rxSelected ~ .rxEmpty {
+  display: none;
+}
+.rxSelected {
+  margin-bottom: 20px;
+}
+.rxState {
+  display: inline-block;
+  background: #e0f4ec;
+  color: #135742;
+  font-size: 0.8rem;
+  font-weight: 650;
+  border-radius: 8px;
+  padding: 5px 10px;
+  text-transform: capitalize;
+}
+.rxState.revoked {
+  color: #952727;
+  background: #fce5e5;
+}
+.rxState.draft,
+.rxState.superseded {
+  color: #784718;
+  background: #fff0d8;
+}
+.rxForm {
+  max-width: 920px;
+  margin: 24px auto;
+}
+.rxForm .paper,
+.rxBack {
+  margin-bottom: 20px;
+}
+.rxGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 20px;
+  align-items: start;
+}
+.rxGrid textarea {
+  display: block;
+  font-weight: 440;
+  font-size: 1rem;
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px;
+  border: 1px solid #849c94;
+  border-radius: 12px;
+  resize: vertical;
+}
+.rxMed {
+  border: 1px solid var(--line);
+  background: #f5faf8;
+  padding: 20px;
+  border-radius: 18px;
+  margin: 18px 0;
+}
+.rxMed legend {
+  background: var(--ink);
+  color: white;
+  border-radius: 8px;
+  padding: 6px 12px;
+}
+.rxRule {
+  height: 3px;
+  background: var(--color-primary);
+  margin: 24px 0;
+}
+.rxSheet {
+  margin-bottom: 20px;
+}
+.clinical .rxSheet h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  margin-bottom: 10px;
+}
+.rxSheet .reference {
+  color: var(--stone);
+  font-size: 0.83rem;
+}
+.rxIdentity {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  background: #ecf7f3;
+  border-radius: 16px;
+  padding: 20px;
+  margin: 22px 0;
+  color: var(--stone);
+  font-size: 0.85rem;
+}
+.rxIdentity strong {
+  display: block;
+  font-size: 1rem;
+  color: var(--ink);
+  margin-top: 5px;
+}
+.rxDose {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  break-inside: avoid;
+}
+.rxDose b {
+  background: #e5f3f1;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 0.87rem;
+}
+.clinical main .rxDose p,
+.clinical main .rxFoot p {
+  margin: 8px 0;
+}
+.rxSheet dl {
+  margin: 18px 0;
+}
+.rxSheet dl div {
+  padding-block: 9px;
+  break-inside: avoid;
+}
+.rxSheet dt {
+  font-weight: 650;
+  font-size: 0.86rem;
+  color: var(--color-primary);
+}
+.rxSheet dd {
+  white-space: pre-wrap;
+}
+.rxFoot {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-size: 0.9rem;
+  break-inside: avoid;
+}
+.qr {
+  flex: none;
+}
+.visits.rxVerify {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #dff3ed;
+}
+.rxVerify section {
+  max-width: 560px;
+  text-align: center;
+}
+.rxVerify svg {
+  margin: 36px auto 24px;
+}
+.rxVerify p {
+  margin: 24px 0;
+  color: var(--stone);
+  line-height: 1.7;
+}
+@media (max-width: 900px) {
+  .rxLayout,
+  .rxLayout.detail {
+    grid-template-columns: 1fr;
+  }
+  .rxCount {
+    display: none;
+  }
+  .clinical .view-switch {
+    margin-top: 16px;
+  }
+}
+@media (max-width: 620px) {
+  .rxIdentity,
+  .rxGrid {
+    grid-template-columns: 1fr;
+  }
+  .rxFoot {
+    display: block;
+  }
+  .rxLine {
+    padding-left: 18px;
+  }
+  .rxMed {
+    padding: 14px;
+  }
+  .rxSheet .brand {
+    font-size: 1.25rem;
+  }
+  .clinical .view-switch button {
+    font-size: 0.82rem;
+  }
+}
+@media print {
+  .clinical header,
+  .clinical .trail,
+  .clinical aside,
+  .clinical .rxBack,
+  .clinical [role="status"],
+  .clinical [role="alert"],
+  .clinical main > *:not(.detail) {
+    display: none !important;
+  }
+  .clinical .frame,
+  .clinical .detail {
+    display: block;
+    width: 100%;
+  }
+  .clinical .rxSheet {
+    padding: 0;
+    border: none;
+    box-shadow: none;
+  }
+  .clinical {
+    padding: 0;
+    print-color-adjust: exact;
+  }
+}
+.rxVerify .kicker {
+  justify-content: center;
+}
+.rxTitle {
+  max-width: 920px;
+  margin: auto;
+}
+@media (max-width: 900px) {
+  .clinical .rxSearch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 16px;
+  }
+  .clinical .rxSearch label {
+    margin: 0;
+    min-width: 0;
+  }
+  .clinical .rxSearch svg {
+    display: none;
+  }
+  .clinical .rxSearch p:last-child {
+    grid-column: 1/-1;
+    margin: 0;
+    font-size: 0.83rem;
+  }
+  .clinical .rxSearch input[type="search"],
+  .clinical .rxSearch select {
+    font-size: 1rem;
+    padding-inline: 8px;
+  }
+  .clinical .rxSearch label:only-of-type {
+    grid-column: 1/-1;
+  }
+}
